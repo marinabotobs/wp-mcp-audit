@@ -1,0 +1,26 @@
+{
+    "name": "wp-mcp-audit/wp-mcp-audit",
+    "description": "Security and performance auditing for WordPress via MCP.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "OBS Technologies",
+            "homepage": "https://obtechnologies.gr"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "WpMcpAudit\\": "src/"
+        },
+        "classmap": [
+            "includes/"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

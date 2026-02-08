@@ -1,0 +1,74 @@
+{
+  "conflicts": [
+    {
+      "id": "woocommerce-jetpack-sync",
+      "plugins": ["woocommerce", "jetpack"],
+      "description": "Jetpack sync can cause performance issues with large WooCommerce stores due to syncing order data",
+      "severity": "warning",
+      "resolution": "Disable Jetpack sync for WooCommerce post types or use Jetpack's performance module selectively"
+    },
+    {
+      "id": "wordfence-litespeed-cache",
+      "plugins": ["wordfence", "litespeed-cache"],
+      "description": "Wordfence login protection can interfere with LiteSpeed Cache's crawler functionality",
+      "severity": "warning",
+      "resolution": "Whitelist LiteSpeed crawler IPs in Wordfence or adjust rate limiting settings"
+    },
+    {
+      "id": "yoast-rankmath-conflict",
+      "plugins": ["wordpress-seo", "seo-by-rank-math"],
+      "description": "Running two SEO plugins simultaneously causes duplicate meta tags and conflicting sitemaps",
+      "severity": "critical",
+      "resolution": "Deactivate one SEO plugin. Only one SEO plugin should be active at a time"
+    },
+    {
+      "id": "elementor-classic-editor",
+      "plugins": ["elementor", "classic-editor"],
+      "description": "Classic Editor plugin can interfere with Elementor's page builder functionality",
+      "severity": "warning",
+      "resolution": "Configure Classic Editor to allow both editors or disable it for Elementor post types"
+    },
+    {
+      "id": "w3-total-cache-wp-super-cache",
+      "plugins": ["w3-total-cache", "wp-super-cache"],
+      "description": "Running multiple caching plugins causes conflicts in page cache, database cache, and object cache layers",
+      "severity": "critical",
+      "resolution": "Choose one caching solution and deactivate the other"
+    },
+    {
+      "id": "woocommerce-wp-mail-smtp",
+      "plugins": ["woocommerce", "wp-mail-smtp"],
+      "description": "WP Mail SMTP may delay WooCommerce transactional emails if SMTP server is slow",
+      "severity": "info",
+      "resolution": "Ensure SMTP server is reliable or use an async email queue plugin"
+    },
+    {
+      "id": "acf-wpml-translation",
+      "plugins": ["advanced-custom-fields-pro", "sitepress-multilingual-cms"],
+      "description": "ACF field groups may not sync properly with WPML if field group translation mode is incorrect",
+      "severity": "warning",
+      "resolution": "Set ACF field groups to 'translate' mode in WPML settings and ensure field group slugs are consistent"
+    },
+    {
+      "id": "contact-form7-recaptcha-conflict",
+      "plugins": ["contact-form-7", "google-captcha"],
+      "description": "Multiple reCAPTCHA implementations can load conflicting JavaScript files",
+      "severity": "warning",
+      "resolution": "Use only one reCAPTCHA integration - either CF7's built-in or the standalone plugin"
+    },
+    {
+      "id": "woocommerce-stripe-paypal-checkout",
+      "plugins": ["woocommerce-gateway-stripe", "woocommerce-paypal-payments"],
+      "description": "Both payment gateways loading on checkout can slow page load and cause JavaScript conflicts",
+      "severity": "info",
+      "resolution": "Consider lazy-loading payment gateway scripts or showing only the selected gateway"
+    },
+    {
+      "id": "updraftplus-backwpup",
+      "plugins": ["updraftplus", "backwpup"],
+      "description": "Running two backup plugins simultaneously doubles storage usage and can cause server load spikes",
+      "severity": "warning",
+      "resolution": "Use one backup solution and schedule backups during low-traffic periods"
+    }
+  ]
+}

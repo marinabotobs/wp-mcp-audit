@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wp-audit": {
+      "command": "node",
+      "args": ["/Users/sattip/projects/wordpress-mcp-audit/mcp-server-wp-audit/dist/bin/wp-audit-mcp.js"],
+      "env": {
+        "WP_AUDIT_SITES_CONFIG": "/Users/sattip/.wp-audit/sites.json"
+      }
+    }
+  }
+}

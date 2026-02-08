@@ -1,0 +1,28 @@
+{
+  "name": "mcp-server-wp-audit",
+  "version": "1.0.0",
+  "description": "MCP server for WordPress site auditing via the WP Audit plugin REST API",
+  "type": "module",
+  "bin": {
+    "mcp-server-wp-audit": "./dist/bin/wp-audit-mcp.js"
+  },
+  "main": "./dist/src/index.js",
+  "scripts": {
+    "build": "tsc && cp -r src/resources dist/src/resources",
+    "dev": "tsc --watch",
+    "start": "node dist/bin/wp-audit-mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "OBS Technologies (https://obtechnologies.gr)",
+  "license": "MIT"
+}

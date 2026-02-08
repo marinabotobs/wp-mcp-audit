@@ -1,0 +1,5 @@
+node_modules/
+mcp-server-wp-audit/dist/
+mcp-server-wp-audit/node_modules/
+.DS_Store
+*.log

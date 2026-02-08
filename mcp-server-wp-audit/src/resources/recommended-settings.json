@@ -1,0 +1,129 @@
+{
+  "wordpress": {
+    "wp_debug": {
+      "production": false,
+      "staging": true,
+      "description": "WP_DEBUG should be disabled in production to prevent information disclosure"
+    },
+    "wp_debug_log": {
+      "production": false,
+      "staging": true,
+      "description": "Debug logging should be disabled in production"
+    },
+    "wp_debug_display": {
+      "production": false,
+      "staging": false,
+      "description": "Debug display should always be off; use logging instead"
+    },
+    "disallow_file_edit": {
+      "production": true,
+      "staging": true,
+      "description": "File editing from dashboard should be disabled for security"
+    },
+    "disallow_file_mods": {
+      "production": true,
+      "staging": false,
+      "description": "File modifications (including plugin updates) should be managed via deployment"
+    },
+    "automatic_updater_disabled": {
+      "production": false,
+      "description": "Automatic updates should be enabled for security patches"
+    },
+    "wp_auto_update_core": {
+      "production": "minor",
+      "description": "At minimum, minor/security core updates should be automatic"
+    }
+  },
+  "php": {
+    "min_version": "8.0",
+    "recommended_version": "8.2",
+    "memory_limit": {
+      "min": "128M",
+      "recommended": "256M",
+      "woocommerce": "512M"
+    },
+    "max_execution_time": {
+      "min": 30,
+      "recommended": 60
+    },
+    "upload_max_filesize": {
+      "min": "16M",
+      "recommended": "64M"
+    },
+    "post_max_size": {
+      "min": "32M",
+      "recommended": "64M"
+    },
+    "max_input_vars": {
+      "min": 1000,
+      "recommended": 3000,
+      "woocommerce": 5000
+    },
+    "expose_php": {
+      "recommended": false,
+      "description": "PHP version should not be exposed in HTTP headers"
+    },
+    "display_errors": {
+      "production": false,
+      "description": "Error display should be off in production"
+    }
+  },
+  "database": {
+    "table_prefix": {
+      "avoid": "wp_",
+      "description": "Using a non-default table prefix adds a layer of security"
+    },
+    "charset": {
+      "recommended": "utf8mb4",
+      "description": "utf8mb4 supports full Unicode including emojis"
+    },
+    "collation": {
+      "recommended": "utf8mb4_unicode_ci"
+    }
+  },
+  "security": {
+    "ssl": {
+      "required": true,
+      "description": "All sites should use HTTPS"
+    },
+    "file_permissions": {
+      "directories": "755",
+      "files": "644",
+      "wp_config": "600",
+      "description": "Correct file permissions prevent unauthorized access"
+    },
+    "security_headers": {
+      "x_content_type_options": "nosniff",
+      "x_frame_options": "SAMEORIGIN",
+      "x_xss_protection": "1; mode=block",
+      "strict_transport_security": "max-age=31536000; includeSubDomains",
+      "referrer_policy": "strict-origin-when-cross-origin"
+    },
+    "xml_rpc": {
+      "recommended": false,
+      "description": "XML-RPC should be disabled unless specifically needed"
+    },
+    "rest_api_exposure": {
+      "description": "User enumeration via REST API should be restricted"
+    }
+  },
+  "performance": {
+    "object_cache": {
+      "recommended": true,
+      "backends": ["redis", "memcached"],
+      "description": "Persistent object cache significantly improves performance"
+    },
+    "page_cache": {
+      "recommended": true,
+      "description": "Full page caching is essential for performance"
+    },
+    "gzip_compression": {
+      "recommended": true,
+      "description": "GZIP/Brotli compression reduces bandwidth usage"
+    },
+    "heartbeat_interval": {
+      "recommended": 60,
+      "description": "Default WordPress heartbeat (15s) can be reduced to lower server load"
+    }
+  }
+}
